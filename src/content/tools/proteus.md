@@ -15,7 +15,9 @@ citation: |
   IEEE Trans. Ultrason. Ferroelectr. Freq. Control, vol. 72, no. 7, pp. 848–865, 2025.
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+PROTEUS simulates contrast-enhanced ultrasound acquisitions end to end. Microbubble trajectories are computed from blood-flow simulations in realistic vascular geometries. The radial response of each microbubble is modelled with a Rayleigh–Plesset-type equation that includes shell viscoelasticity, and the scattered pressure is propagated through tissue with a nonlinear acoustic solver. The result is channel RF data with known microbubble positions, suited to developing and validating contrast-specific pulse schemes, beamforming and super-resolution algorithms (including comparison with ULM), and training deep-learning models.
+
+The numerical methods are described in [Part I](https://doi.org/10.1109/TUFFC.2024.3427850).
 
 ![The PROTEUS main window with a rat renal vascular tree loaded](../../assets/tools/proteus-gui.png)
 

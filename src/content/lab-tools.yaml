@@ -1,5 +1,7 @@
-# Internal and post-processing repositories (compact list on Software & Data).
-# Set `private: true` for repos that require POF-ultrasound org access.
+# Internal lab tools: repositories of the POF-ultrasound GitHub organisation
+# used in the lab but not released as public software (that goes in
+# src/content/tools/). Shown as small cards under "Lab tools" on Code & Data.
+# Set `private: true` for repos that require organisation access (lock icon).
 #
 # - id: example-tool
 #   name: example-tool
@@ -7,7 +9,14 @@
 #   url: https://github.com/POF-ultrasound/example-tool
 #   private: true
 
-- id: super-resolution-waveforms
-  name: super-resolution-waveforms
-  description: Code for "Waveform-specific performance of deep learning-based ultrasound super resolution models".
-  url: https://github.com/POF-ultrasound/super-resolution-waveforms
+- id: jwaveus
+  name: j-Wave-US
+  description: Extension of j-Wave (JAX) with ultrasound and photoacoustic transducer models.
+  url: https://github.com/POF-ultrasound/jwaveus
+  private: true
+
+- id: physics-of-fluids-ultrasound
+  name: Physics-of-Fluids-ultrasound
+  description: Delay-and-sum beamforming codes.
+  url: https://github.com/POF-ultrasound/Physics-of-Fluids-ultrasound
+  private: true

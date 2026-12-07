@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { getTools, getThemes } from '../../lib/content';
+import { getTools, getThemes, kindLabel } from '../../lib/content';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -20,14 +20,14 @@ const toolThemes = themes.filter((th) => t.themes.some((r) => r.id === th.id));
 <Base title={t.name} description={t.summary}>
   <div class="container">
     <header class="page-header">
-      <p class="eyebrow"><a href={url('/software/')}>Software & Data</a> / {t.kind === 'dataset' ? 'Dataset' : 'Software'}</p>
+      <p class="eyebrow"><a href={url('/software/')}>Code & Data</a> / {kindLabel[t.kind]}</p>
       <h1>{t.name}</h1>
       <p>{t.summary}</p>
       <div class="link-row actions">
         {
           t.repo && (
             <a class="button" href={t.repo}>
-              <Icon name="github" size={16} /> Repository
+              {t.repo.includes('github.com') && <Icon name="github" size={16} />} {t.kind === 'dataset' ? 'Get the data' : 'Repository'}
             </a>
           )
         }
