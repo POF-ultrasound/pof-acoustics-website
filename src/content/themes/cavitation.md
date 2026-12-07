@@ -1,7 +1,5 @@
 ---
 title: Cavitation
-summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+summary: Acoustic cavitation for therapy and its monitoring. Examples are sonoporation efficiency as a function of microbubble size and substrate stiffness, passive cavitation mapping during high-intensity focused ultrasound (HIFU), and acoustically produced luminescence for pressure-field mapping.
 order: 4
 ---
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
