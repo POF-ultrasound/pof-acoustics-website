@@ -1,0 +1,262 @@
+# Completed PhD theses, shown as a mosaic of covers on /theses/.
+# Ongoing theses are added automatically from current PhD candidates in
+# src/content/people/ (their `topic` is used as the working title).
+#
+# - id: jane-doe                 # unique, usually the author's name
+#   author: Jane Doe
+#   title: "Thesis title"
+#   year: 2026
+#   url: https://doi.org/10.3990/...      # online manuscript (optional)
+#   institution: Erasmus University Rotterdam   # optional, if not UT
+#   cover: ../assets/theses/jane-doe.jpg     # front cover image (JPG/PNG)
+#
+# TODO: Telli Faez (Erasmus MC, c. 2012): title and link not yet found.
+# TODO: Jos de Jong: add a link to the manuscript.
+
+- id: lisa-rutten
+  author: Lisa Rutten
+  title: "Computational fluid dynamics and optical coherence tomography for peripheral arterial disease"
+  year: 2026
+  url: https://research.utwente.nl/en/publications/optical-coherence-tomography-and-computational-fluid-dynamics-for/
+  cover: ../assets/theses/lisa-rutten.jpg
+
+- id: ali-rezaei
+  author: Ali Rezaei
+  title: "Microbubble acoustic cavitation and soft matter"
+  year: 2025
+  url: https://doi.org/10.3990/1.9789036566216
+  cover: ../assets/theses/ali-rezaei.jpg
+
+- id: martin-van-den-broek
+  author: Martin van den Broek
+  title: "Monodisperse microbubble production and characterization for medical applications"
+  year: 2025
+  url: https://doi.org/10.3990/1.9789036566131
+  cover: ../assets/theses/martin-van-den-broek.jpg
+
+- id: benjamin-van-elburg
+  author: Benjamin van Elburg
+  title: "Control of Monodisperse Microbubble Properties for High-Precision Medical Applications"
+  year: 2024
+  url: https://research.utwente.nl/en/publications/control-of-monodisperse-microbubble-properties-for-high-precision
+  cover: ../assets/theses/benjamin-van-elburg.jpg
+
+- id: charlotte-l-nawijn
+  author: Charlotte L. Nawijn
+  title: "Bubbles and Waves for Ultrasound Imaging and Therapy"
+  year: 2024
+  url: https://research.utwente.nl/en/publications/bubbles-and-waves-for-ultrasound-imaging-and-therapy
+  cover: ../assets/theses/charlotte-l-nawijn.jpg
+
+- id: hadi-mirgolbabaee
+  author: Hadi Mirgolbabaee
+  title: "Endovascular repair of the aorta: Flow quantification of limb hemodynamic parameters"
+  year: 2024
+  url: https://doi.org/10.3990/1.9789036563659
+  cover: ../assets/theses/hadi-mirgolbabaee.jpg
+
+- id: lennart-van-de-velde
+  author: Lennart van de Velde
+  title: "CFD for peripheral artery disease, from Color For Doctors to Clinical Flow Disruption"
+  year: 2024
+  url: https://research.utwente.nl/en/publications/cfd-for-peripheral-artery-disease-from-color-for-doctors-to-clini
+  cover: ../assets/theses/lennart-van-de-velde.jpg
+
+- id: majorie-van-helvert
+  author: Majorie van Helvert
+  title: "Human hemodynamics further unraveled: Ultrafast ultrasound velocimetry for vascular flow imaging"
+  year: 2024
+  url: https://research.utwente.nl/en/publications/human-hemodynamics-further-unraveled-ultrafast-ultrasound-velocim
+  cover: ../assets/theses/majorie-van-helvert.jpg
+
+- id: muhammad-saeed-saleem
+  author: Muhammad Saeed Saleem
+  title: "Dissolution and Vaporisation of Superheated Droplets and Capsules"
+  year: 2024
+  url: https://research.utwente.nl/en/publications/dissolution-and-vaporization-of-superheated-droplets-and-capsules
+  cover: ../assets/theses/muhammad-saeed-saleem.jpg
+
+- id: nathan-blanken
+  author: Nathan Blanken
+  title: "Super-resolution ultrasound imaging: Microbubbles, neural networks, and simulations"
+  year: 2024
+  url: https://doi.org/10.3990/1.9789036564052
+  cover: ../assets/theses/nathan-blanken.jpg
+
+- id: tim-boers
+  author: Tim Boers
+  title: "Enter the matrix: On how to improve thyroid nodule management using 3D ultrasound"
+  year: 2024
+  url: https://research.utwente.nl/en/publications/enter-the-matrix-on-how-to-improve-thyroid-nodule-management-usin
+  cover: ../assets/theses/tim-boers.jpg
+
+- id: yogesh-jagdish-jethani
+  author: Yogesh Jagdish Jethani
+  title: "Dynamics of flow, particles and bubbles in a piezo-acoustic inkjet channel"
+  year: 2023
+  url: https://research.utwente.nl/en/publications/dynamics-of-flow-particles-and-bubbles-in-a-piezo-acoustic-inkjet
+  cover: ../assets/theses/yogesh-jagdish-jethani.png
+
+- id: maaike-rump
+  author: Maaike Rump
+  title: "Meniscus dynamics and evaporation in inkjet printing"
+  year: 2022
+  url: https://research.utwente.nl/en/publications/meniscus-dynamics-and-evaporation-in-inkjet-printing
+  cover: ../assets/theses/maaike-rump.jpg
+
+- id: stefan-engelhard
+  author: Stefan Engelhard
+  title: "Blood flow quantification in the aortoiliac arteries: from bench to bedside"
+  year: 2022
+  url: https://research.utwente.nl/en/publications/blood-flow-quantification-in-the-aortoiliac-arteries-from-bench-t
+  cover: ../assets/theses/stefan-engelhard.jpg
+
+- id: yaxing-li
+  author: Yaxing Li
+  title: "Evaporating Multicomponent Droplets"
+  year: 2020
+  url: https://research.utwente.nl/en/publications/evaporating-multicomponent-droplets
+  cover: ../assets/theses/yaxing-li.jpg
+
+- id: simon-overeem
+  author: Simon Overeem
+  title: "Geometrical changes of stent graft configurations after complex endovascular surgery"
+  year: 2019
+  url: https://research.utwente.nl/en/publications/geometrical-changes-of-stent-graft-configurations-after-complex-e
+  cover: ../assets/theses/simon-overeem.jpg
+
+- id: arjan-fraters
+  author: Arjan Fraters
+  title: "Inkjet printing: bubble entrainment and satellite formation"
+  year: 2018
+  url: https://research.utwente.nl/en/publications/inkjet-printing-bubble-entrainment-and-satellite-formation
+  cover: ../assets/theses/arjan-fraters.jpg
+
+- id: erik-groot-jebbink
+  author: Erik Groot Jebbink
+  title: "Aortoiliac stenting, how blood flow and stents interact"
+  year: 2017
+  url: https://doi.org/10.3990/1.9789036544252
+  cover: ../assets/theses/erik-groot-jebbink.png
+
+- id: erik-jan-staat
+  author: Erik-Jan Staat
+  title: "Droplet dynamics during flight, impact and evaporation"
+  year: 2016
+  url: https://research.utwente.nl/en/publications/droplet-dynamics-during-flight-impact-and-evaporation
+  cover: ../assets/theses/erik-jan-staat.jpg
+
+- id: guillaume-lajoinie
+  author: Guillaume Lajoinie
+  title: "Ultrasound contrast agents: bubbles, drops and particles"
+  year: 2015
+  url: https://research.utwente.nl/en/publications/ultrasound-contrast-agents-bubbles-drops-and-particles
+  cover: ../assets/theses/guillaume-lajoinie.jpg
+
+- id: mark-jan-van-der-meulen
+  author: Mark-Jan van der Meulen
+  title: "Meniscus motion and drop formation in inkjet printing"
+  year: 2015
+  url: https://research.utwente.nl/en/publications/meniscus-motion-and-drop-formation-in-inkjet-printing
+  cover: ../assets/theses/mark-jan-van-der-meulen.jpg
+
+- id: tim-segers
+  author: Tim Segers
+  title: "Monodisperse bubbles and droplets for medical applications"
+  year: 2015
+  url: https://research.utwente.nl/en/publications/monodisperse-bubbles-and-droplets-for-medical-applications
+  cover: ../assets/theses/tim-segers.jpg
+
+- id: oleksandr-shpak
+  author: Oleksandr Shpak
+  title: "Acoustic droplet vaporization: physical and optical characterization"
+  year: 2014
+  url: https://research.utwente.nl/en/publications/acoustic-droplet-vaporization
+  cover: ../assets/theses/oleksandr-shpak.jpg
+
+- id: tom-kokhuis
+  author: Tom Kokhuis
+  title: "StemBells: A novel stem cell delivery platform using microbubbles and ultrasound"
+  year: 2014
+  url: https://repub.eur.nl/pub/77169
+  institution: Erasmus University Rotterdam
+  cover: ../assets/theses/tom-kokhuis.jpg
+
+- id: ying-luan
+  author: Ying Luan
+  title: "Ultrasound-triggered drug release from vibrating microbubbles"
+  year: 2014
+  url: https://repub.eur.nl/pub/77649
+  institution: Erasmus University Rotterdam
+  cover: ../assets/theses/ying-luan.jpg
+
+- id: ricardo-gomes-de-macedo
+  author: Ricardo Gomes de Macedo
+  title: "Optimizing the chemical aspect of root canal irrigation"
+  year: 2013
+  url: https://dare.uva.nl/id/bd718ce8-aebb-4482-8782-3748d1eacc79
+  institution: University of Amsterdam (ACTA)
+  cover: ../assets/theses/ricardo-gomes-de-macedo.jpg
+
+- id: bram-verhaagen
+  author: Bram Verhaagen
+  title: "Root canal cleaning through cavitation and microstreaming"
+  year: 2012
+  url: https://research.utwente.nl/en/publications/root-canal-cleaning-through-cavitation-and-microstreaming/
+  cover: ../assets/theses/bram-verhaagen.jpg
+
+- id: lei-meng-jiang
+  author: Lei-Meng Jiang
+  title: "Insights into passive ultrasonic irrigation"
+  year: 2012
+  url: https://hdl.handle.net/11245/1.372262
+  institution: University of Amsterdam (ACTA)
+  cover: ../assets/theses/lei-meng-jiang.jpg
+
+- id: aaldert-zijlstra
+  author: Aaldert Zijlstra
+  title: "Acoustic Surface Cavitation"
+  year: 2011
+  url: https://research.utwente.nl/en/publications/acoustic-surface-cavitation/
+  cover: ../assets/theses/aaldert-zijlstra.jpg
+
+- id: arjan-van-der-bos
+  author: Arjan van der Bos
+  title: "Air Entrainment and Drop Formation in Inkjet Printing"
+  year: 2011
+  url: https://research.utwente.nl/en/publications/air-entrapment-and-drop-formation-in-piezo-inkjet-printing/
+  cover: ../assets/theses/arjan-van-der-bos.jpg
+
+- id: wim-van-hoeve
+  author: Wim van Hoeve
+  title: "Fluid Dynamics at a pinch - droplet and bubble formation in microfluidic devices"
+  year: 2011
+  url: https://research.utwente.nl/en/publications/fluid-dynamics-at-a-pinch-droplet-and-bubble-formation-in-microfl/
+  cover: ../assets/theses/wim-van-hoeve.jpg
+
+- id: marlies-overvelde
+  author: Marlies Overvelde
+  title: "Ultrasound Contrast Agents: Dynamics of coated bubbles"
+  year: 2010
+  url: https://research.utwente.nl/en/publications/ultrasound-contrast-agents-dynamics-of-coated-bubbles-2/
+  cover: ../assets/theses/marlies-overvelde.jpg
+
+- id: jeroen-sijl
+  author: Jeroen Sijl
+  title: "Ultrasound Contrast Agents Optical and Acoustical Characterization"
+  year: 2009
+  url: https://research.utwente.nl/en/publications/ultrasound-contrast-agents-optical-and-acoustical-characterizatio-2/
+  cover: ../assets/theses/jeroen-sijl.jpg
+
+- id: jos-de-jong
+  author: Jos de Jong
+  title: "Air entrapment in piezo inkjet printing"
+  year: 2007
+  cover: ../assets/theses/jos-de-jong.jpg
+
+- id: sander-van-der-meer
+  author: Sander van der Meer
+  title: "Ultrasound contrast agents: Resonances of coated bubbles"
+  year: 2007
+  url: https://research.utwente.nl/en/publications/ultrasound-contrast-agents-resonances-of-coated-bubbles-2/
+  cover: ../assets/theses/sander-van-der-meer.jpg
