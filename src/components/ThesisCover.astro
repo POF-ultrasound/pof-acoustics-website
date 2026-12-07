@@ -1,0 +1,158 @@
+---
+// One tile of the theses mosaic. Uses the scanned cover when provided,
+// otherwise draws a typographic cover so every tile has the same shape.
+import { Image } from 'astro:assets';
+import type { Thesis } from '../lib/content';
+
+interface Props {
+  thesis: Thesis;
+  index?: number;
+}
+const { thesis: t, index = 0 } = Astro.props;
+const Tag = t.url ? 'a' : 'div';
+// A few tints so the mosaic doesn't look like one block of colour.
+const tint = ['a', 'b', 'c', 'd'][index % 4];
+const label = t.ongoing ? 'In progress' : t.year;
+---
+
+<Tag class:list={['thesis', { link: !!t.url, ongoing: t.ongoing }]} href={t.url} data-tint={tint}>
+  <div class="cover">
+    {
+      t.cover ? (
+        <Image src={t.cover} alt={`Cover of “${t.title}” by ${t.author}`} width={360} class="scan" loading="lazy" />
+      ) : (
+        <div class="type" aria-hidden="true">
+          <span class="year">{label}</span>
+          <span class="title">{t.title}</span>
+          <span class="author">{t.author}</span>
+        </div>
+      )
+    }
+    {t.url && <span class="open">Read thesis ↗</span>}
+  </div>
+  <div class="caption">
+    <strong>{t.author}</strong>
+    {
+      !t.ongoing && (
+        <span class="muted">
+          {label}
+          {t.institution && ` · ${t.institution}`}
+        </span>
+      )
+    }
+    <span class="visually-hidden">{t.title}</span>
+  </div>
+</Tag>
+
+<style>
+  .thesis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+  }
+  .cover {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 17 / 24; /* B5-ish, like printed theses */
+    border-radius: 3px 6px 6px 3px;
+    overflow: hidden;
+    box-shadow:
+      inset 4px 0 0 rgb(0 0 0 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 4px 12px rgb(0 0 0 / 0.06);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .link:hover .cover,
+  .link:focus-visible .cover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 4px 0 0 rgb(0 0 0 / 0.12),
+      0 6px 18px rgb(0 0 0 / 0.14);
+  }
+  .scan {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Wide scans include the spine on the left, tall ones have the title on
+       top: anchoring top-right keeps the front cover and its title. */
+    object-position: right top;
+    background: var(--color-surface);
+  }
+  .type {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 12% 11% 10% 14%;
+    color: var(--gray-0);
+    background: var(--color-accent);
+  }
+  [data-tint='b'] .type {
+    background: var(--accent-700);
+  }
+  [data-tint='c'] .type {
+    background: var(--gray-800);
+  }
+  [data-tint='d'] .type {
+    background: linear-gradient(160deg, var(--color-accent), var(--accent-700));
+  }
+  .ongoing .type {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 1px dashed var(--color-text-faint);
+    border-radius: inherit;
+  }
+  .year {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(0.75rem, 9cqi, 1.1rem);
+    line-height: 1.2;
+    margin-block: 12% var(--space-2);
+    hyphens: auto;
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .author {
+    margin-top: auto;
+    font-size: var(--text-xs);
+    opacity: 0.85;
+  }
+  .open {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-2) var(--space-3);
+    background: rgb(0 0 0 / 0.65);
+    color: #fff;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .link:hover .open,
+  .link:focus-visible .open {
+    opacity: 1;
+  }
+  .caption {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+  .caption .muted {
+    font-size: var(--text-xs);
+  }
+  .link:hover strong {
+    color: var(--color-accent);
+  }
+</style>

@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,
-      pubDate: post.data.date,
+      pubDate: post.data.updated ?? post.data.date,
       description: post.body?.trim(),
       link: `${base}/news/#${post.id.split('/').pop()}`,
     })),

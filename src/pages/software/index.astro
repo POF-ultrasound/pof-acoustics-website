@@ -6,15 +6,17 @@ import Icon from '../../components/Icon.astro';
 import { getTools } from '../../lib/content';
 
 const software = await getTools('software');
+const paperCode = await getTools('code');
 const datasets = await getTools('dataset');
-const labTools = (await getCollection('labTools')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+// Yaml order, public repos first.
+const labTools = (await getCollection('labTools')).sort((a, b) => Number(a.data.private) - Number(b.data.private));
 ---
 
-<Base title="Software & Data" description="Open-source software and datasets from the POF Acoustics team.">
+<Base title="Code & Data" description="Software, paper code and datasets from the POF Acoustics team.">
   <div class="container">
     <header class="page-header">
-      <h1>Software & Data</h1>
-      <p>Open tools from our research. Documentation lives with each project; follow the links.</p>
+      <h1>Code & Data</h1>
+      <p>Software maintained by the team, and code and data released with our papers. Documentation lives with each repository.</p>
     </header>
 
     <section class="block">
@@ -23,6 +25,17 @@ const labTools = (await getCollection('labTools')).sort((a, b) => a.data.name.lo
         {software.map((tool) => <ToolCard tool={tool} />)}
       </div>
     </section>
+
+    {
+      paperCode.length > 0 && (
+        <section class="block">
+          <h2>Codes from our papers</h2>
+          <div class="grid">
+            {paperCode.map((tool) => <ToolCard tool={tool} />)}
+          </div>
+        </section>
+      )
+    }
 
     <section class="block">
       <h2>Datasets</h2>
@@ -41,18 +54,27 @@ const labTools = (await getCollection('labTools')).sort((a, b) => a.data.name.lo
       labTools.length > 0 && (
         <section class="block">
           <h2>Lab tools</h2>
-          <p class="muted">Processing and analysis repositories. <Icon name="lock" size={14} /> = requires POF-ultrasound organisation access.</p>
-          <ul class="lab">
+          <p class="muted">
+            Internal repositories of the <a href="https://github.com/POF-ultrasound">POF-ultrasound GitHub organisation</a>, used in the lab and not released as public software.{' '}
+            <Icon name="lock" size={14} /> = private, requires organisation access.
+          </p>
+          <ul class="repos" role="list">
             {labTools.map((t) => (
               <li>
-                <a href={t.data.url}>{t.data.name}</a>
-                {t.data.private && (
-                  <span class="lock" title="Requires organisation access">
-                    <Icon name="lock" size={14} />
-                    <span class="visually-hidden">(private)</span>
+                <a class="repo" href={t.data.url}>
+                  <span class="repo-head">
+                    <Icon name="github" size={16} />
+                    <span class="repo-name">{t.data.name}</span>
+                    {t.data.private ? (
+                      <span class="badge" title="Requires POF-ultrasound organisation access">
+                        <Icon name="lock" size={13} /> Private
+                      </span>
+                    ) : (
+                      <span class="badge public">Public</span>
+                    )}
                   </span>
-                )}
-                <span class="muted"> — {t.data.description}</span>
+                  <span class="repo-desc">{t.data.description}</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -69,23 +91,63 @@ const labTools = (await getCollection('labTools')).sort((a, b) => a.data.name.lo
   .block h2 {
     font-size: var(--text-xl);
   }
-  .lab {
+  .repos {
     list-style: none;
-    padding: 0;
     margin: 0;
-    border-top: 1px solid var(--color-border);
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
   }
-  .lab li {
-    padding-block: var(--space-2);
-    border-bottom: 1px solid var(--color-border);
-    font-size: var(--text-sm);
+  .repo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: inherit;
+    text-decoration: none;
   }
-  .lab a {
+  .repo:hover {
+    border-color: var(--color-accent);
+  }
+  .repo-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-accent);
+  }
+  .repo-name {
     font-family: var(--font-mono);
-    font-weight: 500;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
   }
-  .lock {
+  .repo:hover .repo-name {
+    text-decoration: underline;
+  }
+  .badge {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: var(--text-xs);
     color: var(--color-text-muted);
-    margin-left: var(--space-1);
+    white-space: nowrap;
+  }
+  .badge.public {
+    color: var(--color-accent);
+    border-color: var(--color-accent-soft);
+    background: var(--color-accent-soft);
+  }
+  .repo-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 </style>

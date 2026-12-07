@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
+import { kindLabel } from '../lib/content';
 
 interface Props {
   tool: CollectionEntry<'tools'>;
@@ -21,7 +22,7 @@ const t = tool.data;
     )
   }
   <div class="card-body">
-    <span class="eyebrow">{t.kind === 'dataset' ? 'Dataset' : 'Software'}</span>
+    <span class="eyebrow">{kindLabel[t.kind]}</span>
     <h3>{t.name}</h3>
     <p>{t.summary}</p>
   </div>

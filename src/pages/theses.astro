@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import ThesisCover from '../components/ThesisCover.astro';
+import { getTheses } from '../lib/content';
+
+const { ongoing, completed } = await getTheses();
+---
+
+<Base title="PhD theses" description="PhD theses from the POF Acoustics team, current and past, with links to the manuscripts.">
+  <div class="container">
+    <header class="page-header">
+      <h1>PhD theses</h1>
+      <p>{completed.length} theses defended so far. Click a cover to read the manuscript.</p>
+    </header>
+
+    {
+      ongoing.length > 0 && (
+        <section class="block">
+          <h2>In progress</h2>
+          <ul class="mosaic" role="list">
+            {ongoing.map((t, i) => (
+              <li>
+                <ThesisCover thesis={t} index={i} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="block">
+      <h2>Completed</h2>
+      <ul class="mosaic" role="list">
+        {
+          completed.map((t, i) => (
+            <li>
+              <ThesisCover thesis={t} index={i} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .block {
+    padding-block: var(--space-5);
+  }
+  .block h2 {
+    font-size: var(--text-xl);
+  }
+  .mosaic {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  }
+  @media (min-width: 48rem) {
+    .mosaic {
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    }
+  }
+</style>

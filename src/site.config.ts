@@ -2,8 +2,10 @@
 export const site = {
   title: 'POF Acoustics',
   tagline: 'Ultrasound & acoustics research in the Physics of Fluids group, University of Twente',
-  // DRAFT mission line: to be rewritten by the team.
-  mission:'We study how bubbles and sound interact with fluids and tissue — and turn that physics into open tools for imaging and therapy.',
+  // Homepage heading and intro. DRAFT: to be checked by the team.
+  mission: 'Microbubble dynamics, acoustic cavitation and contrast\u2011enhanced ultrasound imaging',
+  intro:
+    'We are the ultrasound and acoustics team of the Physics of Fluids group. We study the physics of ultrasound contrast agents, from single-bubble dynamics and shell rheology to the microfluidic production of monodisperse microbubbles, and apply it to contrast-enhanced and super-resolution ultrasound imaging and to ultrasound-mediated therapy. Our methods combine ultra-high-speed optical imaging, acoustic characterisation, numerical simulation and deep learning.',
   // Look: palette = '' (ink) | 'petrol' | 'indigo' | 'graphite'  (see theme.css)
   //       background = 'none' | 'wavefronts' | 'planewave' | 'field' | 'trace'
   palette: 'petrol',
@@ -23,12 +25,15 @@ export const site = {
     github: 'https://github.com/POF-ultrasound',
     repo: 'https://github.com/POF-ultrasound/pof-acoustics-website',
   },
+  // Order = priority. Code & Data and Expertise come first on purpose.
   nav: [
+    { label: 'Code & Data', href: '/software/' },
+    { label: 'Expertise', href: '/expertise/' },
     { label: 'Research', href: '/research/' },
-    { label: 'Software & Data', href: '/software/' },
     { label: 'Publications', href: '/publications/' },
-    { label: 'News', href: '/news/' },
+    { label: 'Theses', href: '/theses/' },
     { label: 'People', href: '/people/' },
+    { label: 'News', href: '/news/' },
     { label: 'About', href: '/about/' },
     { label: 'Contact', href: '/contact/' },
   ],

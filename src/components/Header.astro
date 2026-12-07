@@ -13,10 +13,12 @@ const isActive = (href: string) => current.startsWith(href);
 
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href={url('/')}>
-      <PofLogo height={36} />
-      <span class="title">{site.title}</span>
-    </a>
+    <div class="brand">
+      <a class="pof" href={site.links.pof} title="Physics of Fluids group">
+        <PofLogo height={36} />
+      </a>
+      <a class="title" href={url('/')}>{site.title}</a>
+    </div>
 
     <nav aria-label="Main" class="desktop">
       <ul>
@@ -75,19 +77,33 @@ const isActive = (href: string) => current.startsWith(href);
     min-height: 4rem;
     position: relative;
   }
+  .site-header {
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.04);
+  }
   .brand {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    text-decoration: none;
-    color: var(--color-text);
     flex-shrink: 0;
   }
+  .pof {
+    display: flex;
+    padding-right: var(--space-3);
+    border-right: 1px solid var(--color-border);
+  }
+  .pof:hover :global(.pof-logo) {
+    background-color: var(--color-accent);
+  }
   .title {
+    text-decoration: none;
+    color: var(--color-text);
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--text-lg);
     letter-spacing: -0.01em;
+  }
+  .title:hover {
+    color: var(--color-accent);
   }
   ul {
     list-style: none;
@@ -139,7 +155,7 @@ const isActive = (href: string) => current.startsWith(href);
     padding: var(--space-2) var(--space-4) var(--space-4);
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 75rem) {
     .mobile,
     .ut-stacked {
       display: none;

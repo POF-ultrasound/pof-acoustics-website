@@ -35,7 +35,7 @@
   --color-accent-hover: var(--accent-700);
   --color-accent-soft: var(--accent-100);
   --color-on-accent: var(--gray-0);
-  --color-header-bg: var(--accent-50);
+  --color-header-bg: var(--gray-0);
   /* Background illustration: colour and strength (0 = invisible). */
   --bg-art-color: var(--accent-600);
   --bg-art-opacity: 0.14;
@@ -77,10 +77,10 @@
 
 /* ---- Palette previews (temporary, see /palettes/) ---------------------- */
 :root[data-palette='petrol'] {
-  --accent-600: #0f5c63;
-  --accent-700: #0a464c;
-  --accent-100: #e3f0f0;
-  --accent-50: #f1f7f7;
+  --accent-600: #0e5872; /* petrol, shifted towards blue */
+  --accent-700: #0a4357;
+  --accent-100: #e2edf2;
+  --accent-50: #f0f6f9;
 }
 :root[data-palette='indigo'] {
   --accent-600: #3b3f8f;
@@ -97,7 +97,6 @@
   --gray-800: #2d2d2d;
 }
 :root[data-palette='graphite'] {
-  --color-header-bg: var(--gray-50);
   --bg-art-color: var(--gray-800);
 }
 

@@ -2,6 +2,8 @@ name: PR preview
 
 # Publishes each pull request to
 # https://pof-ultrasound.github.io/pof-acoustics-website/pr-preview/pr-<n>/
+# (or https://<CUSTOM_DOMAIN>/pr-preview/pr-<n>/ once a custom domain is set;
+# see deploy.yml)
 # and comments the link on the PR. The preview is removed when the PR closes.
 
 on:
@@ -32,11 +34,13 @@ jobs:
         if: github.event.action != 'closed'
         run: npm ci && npm run build
         env:
-          SITE: https://pof-ultrasound.github.io
-          BASE_PATH: /pof-acoustics-website/pr-preview/pr-${{ github.event.number }}/
+          SITE: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || 'https://pof-ultrasound.github.io' }}
+          BASE_PATH: ${{ vars.CUSTOM_DOMAIN && '/' || '/pof-acoustics-website/' }}pr-preview/pr-${{ github.event.number }}/
 
       - uses: rossjrw/pr-preview-action@v1
         with:
           source-dir: dist
           preview-branch: gh-pages
           umbrella-dir: pr-preview
+          # So the comment links to the custom domain once one is set.
+          pages-base-url: ${{ vars.CUSTOM_DOMAIN }}

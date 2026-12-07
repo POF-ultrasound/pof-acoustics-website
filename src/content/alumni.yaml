@@ -1,0 +1,44 @@
+# Alumni, one line each, newest first (order on the site is by PhD year anyway).
+# Key = short id (firstname-lastname). Fields:
+#   name     full name as it should appear
+#   phd      year of the PhD defence
+#   aliases  optional, name variants used in author lists (for bolding in Publications)
+#   topic    optional, short research topic; otherwise the thesis title from theses.yaml is shown
+#
+# example-person: { name: "Example Person", phd: 2027, topic: "Short topic" }
+
+lisa-rutten: { name: "Lisa Rutten", phd: 2026, topic: "CFD and optical coherence tomography for peripheral arterial disease" }
+ali-rezaei: { name: "Ali Rezaei", phd: 2025, topic: "Microbubble acoustic cavitation and soft matter" }
+martin-van-den-broek: { name: "Martin van den Broek", phd: 2025, topic: "Monodisperse microbubble production and characterization for medical applications" }
+benjamin-van-elburg: { name: "Benjamin van Elburg", phd: 2024 }
+charlotte-l-nawijn: { name: "Charlotte L. Nawijn", phd: 2024, aliases: ["Charlotte Nawijn"] }
+hadi-mirgolbabaee: { name: "Hadi Mirgolbabaee", phd: 2024, topic: "Endovascular repair of the aorta" }
+lennart-van-de-velde: { name: "Lennart van de Velde", phd: 2024 }
+majorie-van-helvert: { name: "Majorie van Helvert", phd: 2024, aliases: ["Marjorie van Helvert"] }
+muhammad-saeed-saleem: { name: "Muhammad Saeed Saleem", phd: 2024, aliases: ["Saeed Saleem"] }
+nathan-blanken: { name: "Nathan Blanken", phd: 2024, topic: "PROTEUS contrast-enhanced ultrasound simulator" }
+tim-boers: { name: "Tim Boers", phd: 2024 }
+yogesh-jagdish-jethani: { name: "Yogesh Jagdish Jethani", phd: 2023 }
+maaike-rump: { name: "Maaike Rump", phd: 2022 }
+stefan-engelhard: { name: "Stefan Engelhard", phd: 2022 }
+yaxing-li: { name: "Yaxing Li", phd: 2020 }
+simon-overeem: { name: "Simon Overeem", phd: 2019 }
+arjan-fraters: { name: "Arjan Fraters", phd: 2018 }
+erik-groot-jebbink: { name: "Erik Groot Jebbink", phd: 2017 }
+erik-jan-staat: { name: "Erik-Jan Staat", phd: 2016 }
+mark-jan-van-der-meulen: { name: "Mark-Jan van der Meulen", phd: 2015 }
+tim-segers: { name: "Tim Segers", phd: 2015 }
+oleksandr-shpak: { name: "Oleksandr Shpak", phd: 2014 }
+tom-kokhuis: { name: "Tom Kokhuis", phd: 2014 }
+ying-luan: { name: "Ying Luan", phd: 2014 }
+ricardo-gomes-de-macedo: { name: "Ricardo Gomes de Macedo", phd: 2013 }
+bram-verhaagen: { name: "Bram Verhaagen", phd: 2012 }
+lei-meng-jiang: { name: "Lei-Meng Jiang", phd: 2012, topic: "Insights into passive ultrasonic irrigation" }
+telli-faez: { name: "Telli Faez", phd: 2012 }
+aaldert-zijlstra: { name: "Aaldert Zijlstra", phd: 2011 }
+arjan-van-der-bos: { name: "Arjan van der Bos", phd: 2011 }
+wim-van-hoeve: { name: "Wim van Hoeve", phd: 2011 }
+marlies-overvelde: { name: "Marlies Overvelde", phd: 2010 }
+jeroen-sijl: { name: "Jeroen Sijl", phd: 2009 }
+jos-de-jong: { name: "Jos de Jong", phd: 2007 }
+sander-van-der-meer: { name: "Sander van der Meer", phd: 2007 }

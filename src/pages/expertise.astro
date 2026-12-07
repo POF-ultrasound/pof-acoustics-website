@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { getExpertise } from '../lib/content';
+import { getEntry } from 'astro:content';
+import { url } from '../lib/url';
+import Icon from '../components/Icon.astro';
+
+const areas = await Promise.all(
+  (await getExpertise()).map(async (e) => ({
+    ...e,
+    tools: (await Promise.all(e.data.tools.map((r) => getEntry(r)))).filter((t) => t !== undefined),
+  })),
+);
+---
+
+<Base title="Expertise" description="Methods, algorithms and software the POF Acoustics team develops and shares.">
+  <div class="container">
+    <header class="page-header">
+      <h1>Expertise</h1>
+      <p>Methods, numerical tools and experimental techniques developed and used in the team. Released code and data are listed under <a href={url('/software/')}>Code & Data</a>.</p>
+      <p class="placeholder-note">Draft text, to be checked by the team.</p>
+    </header>
+
+    <ol class="areas" role="list">
+      {
+        areas.map((e, i) => (
+          <li class="area">
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>{e.data.title}</h2>
+              <p>{e.data.summary}</p>
+              {e.data.keywords.length > 0 && (
+                <div class="tags">
+                  {e.data.keywords.map((k) => (
+                    <span class="tag">{k}</span>
+                  ))}
+                </div>
+              )}
+              {(e.tools.length > 0 || e.data.links.length > 0) && (
+                <div class="link-row">
+                  {e.tools.map((t) => (
+                    <a href={url(`/software/${t.id}/`)}>{t.data.name} →</a>
+                  ))}
+                  {e.data.links.map((l) => (
+                    <a href={l.url}>
+                      {l.label}{' '}
+                      {l.private ? (
+                        <span title="Private repository: requires POF-ultrasound organisation access">
+                          <Icon name="lock" size={14} />
+                          <span class="visually-hidden">(private)</span>
+                        </span>
+                      ) : (
+                        '↗'
+                      )}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+  </div>
+</Base>
+
+<style>
+  .areas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 48rem) {
+    .areas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .area {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    padding-top: 0.2em;
+  }
+  .area h2 {
+    font-size: var(--text-lg);
+  }
+  .area p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+</style>

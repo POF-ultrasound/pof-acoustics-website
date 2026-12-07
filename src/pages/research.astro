@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getThemes, getProjects, getTools } from '../lib/content';
 import { url } from '../lib/url';
@@ -8,7 +7,6 @@ import { url } from '../lib/url';
 const themes = await getThemes();
 const projects = await getProjects();
 const tools = await getTools();
-const rendered = await Promise.all(themes.map(async (t) => ({ theme: t, Content: (await render(t)).Content })));
 const themeTitle = Object.fromEntries(themes.map((t) => [t.id, t.data.title]));
 ---
 
@@ -16,39 +14,47 @@ const themeTitle = Object.fromEntries(themes.map((t) => [t.id, t.data.title]));
   <div class="container">
     <header class="page-header">
       <h1>Research</h1>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      <p>
+        Research themes and projects. Methods and code are listed under{' '}
+        <a href={url('/expertise/')}>Expertise</a> and <a href={url('/software/')}>Code & Data</a>.
+      </p>
     </header>
 
-    {
-      rendered.map(({ theme, Content }) => {
-        const related = tools.filter((tool) => tool.data.themes.some((r) => r.id === theme.id));
-        return (
-          <section class="theme" id={theme.id}>
-            <div class="text">
-              <h2>{theme.data.title}</h2>
-              <div class="prose">
-                <Content />
+    <ul class="themes grid" role="list">
+      {
+        themes.map((theme) => {
+          const related = tools.filter((tool) => tool.data.themes.some((r) => r.id === theme.id));
+          return (
+            <li class="card theme" id={theme.id}>
+              <figure class="fig">
+                {theme.data.image ? (
+                  <Image src={theme.data.image} alt={theme.data.imageAlt ?? ''} width={720} />
+                ) : (
+                  <div class="fig-placeholder">Figure to be added</div>
+                )}
+                {theme.data.imageCredit && (
+                  <figcaption>
+                    {theme.data.imageCreditUrl ? <a href={theme.data.imageCreditUrl}>{theme.data.imageCredit}</a> : theme.data.imageCredit}
+                  </figcaption>
+                )}
+              </figure>
+              <div class="card-body">
+                <h2>{theme.data.title}</h2>
+                <p>{theme.data.summary}</p>
+                <div class="link-row">
+                  <a href={url(`/publications/?theme=${theme.id}`)}>Publications →</a>
+                  {related.map((tool) => (
+                    <a href={url(`/software/${tool.id}/`)}>{tool.data.name} →</a>
+                  ))}
+                </div>
               </div>
-              <div class="link-row">
-                <a href={url(`/publications/?theme=${theme.id}`)}>Publications →</a>
-                {related.map((tool) => (
-                  <a href={url(`/software/${tool.id}/`)}>{tool.data.name} →</a>
-                ))}
-              </div>
-            </div>
-            <div class="figure">
-              {theme.data.image ? (
-                <Image src={theme.data.image} alt={theme.data.imageAlt ?? ''} width={720} />
-              ) : (
-                <div class="figure-placeholder">Figure</div>
-              )}
-            </div>
-          </section>
-        );
-      })
-    }
+            </li>
+          );
+        })
+      }
+    </ul>
 
-    <section class="section projects">
+    <section class="section projects" id="projects">
       <h2>Projects</h2>
       <div class="grid">
         {
@@ -90,34 +96,54 @@ const themeTitle = Object.fromEntries(themes.map((t) => [t.id, t.data.title]));
 </Base>
 
 <style>
+  .themes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   .theme {
-    display: grid;
-    gap: var(--space-5);
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--color-border);
     scroll-margin-top: 5rem;
   }
-  @media (min-width: 56rem) {
-    .theme {
-      grid-template-columns: 3fr 2fr;
-      align-items: start;
-    }
+  .fig {
+    margin: 0;
+    border-bottom: 1px solid var(--color-border);
+    background: #fff;
   }
-  .theme h2 {
-    font-size: var(--text-xl);
+  .fig :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    padding: var(--space-2);
   }
-  .figure :global(img) {
-    border-radius: var(--radius-lg);
-  }
-  .figure-placeholder {
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-lg);
-    border: 1px dashed var(--color-border);
-    background: var(--color-surface);
+  .fig-placeholder {
+    aspect-ratio: 16 / 10;
     display: grid;
     place-items: center;
+    background: var(--color-surface);
     color: var(--color-text-faint);
     font-size: var(--text-sm);
+  }
+  .fig figcaption {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    padding: 0 var(--space-3) var(--space-2);
+  }
+  .fig figcaption a {
+    color: inherit;
+  }
+  .theme .card-body p {
+    color: var(--color-text);
+  }
+  .theme:target {
+    border-color: var(--color-accent);
+  }
+  .theme h2 {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .theme .link-row {
+    margin-top: auto;
+    padding-top: var(--space-2);
   }
   .projects h2 {
     font-size: var(--text-xl);

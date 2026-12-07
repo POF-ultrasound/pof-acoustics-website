@@ -1,16 +1,38 @@
 ---
-import { Image } from 'astro:assets';
+// Minimal homepage: what we work on, then two groups of links.
+// Tools (software, data, expertise) first, research second.
 import Base from '../layouts/Base.astro';
-import ToolCard from '../components/ToolCard.astro';
-import NewsItem from '../components/NewsItem.astro';
 import HiringBanner from '../components/HiringBanner.astro';
 import { site } from '../site.config';
-import { getThemes, getTools, getNews } from '../lib/content';
-import { url } from '../lib/url';
+import { getTools, getExpertise, getNews, getTheses, getThemes, getProjects } from '../lib/content';
+import { url, formatDate } from '../lib/url';
 
+const tools = await getTools();
+const expertise = await getExpertise();
 const themes = await getThemes();
-const featured = (await getTools()).filter((t) => t.data.featured);
-const news = (await getNews()).slice(0, 3);
+const projects = await getProjects();
+const latest = (await getNews())[0];
+const { completed } = await getTheses();
+
+type Link = { href: string; title: string; items?: string[]; text?: string };
+const groups: { title: string; links: Link[] }[] = [
+  {
+    title: 'Code, data & expertise',
+    links: [
+      { href: '/software/', title: 'Code & Data', items: tools.map((t) => t.data.name) },
+      { href: '/expertise/', title: 'Expertise', items: expertise.map((e) => e.data.title) },
+    ],
+  },
+  {
+    title: 'Research',
+    links: [
+      { href: '/research/', title: 'Research themes', items: themes.map((t) => t.data.title) },
+      { href: '/research/#projects', title: 'Projects', items: projects.map((p) => p.data.title) },
+      { href: '/publications/', title: 'Publications', text: 'Journal papers by year and theme' },
+      { href: '/theses/', title: 'PhD theses', text: `${completed.length} theses, with links to the manuscripts` },
+    ],
+  },
+];
 ---
 
 <Base>
@@ -18,66 +40,48 @@ const news = (await getNews()).slice(0, 3);
     <div class="container hero-inner">
       <p class="eyebrow">Physics of Fluids · University of Twente</p>
       <h1>{site.mission}</h1>
-      <div class="link-row">
-        <a class="button" href={url('/software/')}>Software & Data</a>
-        <a class="button secondary" href={url('/research/')}>Our research</a>
-      </div>
+      <p class="intro">{site.intro}</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Research themes</h2>
-        <a href={url('/research/')}>All research →</a>
-      </div>
-      <ul class="scroll-row" role="list">
-        {
-          themes.map((t) => (
-            <li>
-              <a class="card" href={url(`/research/#${t.id}`)}>
-                {t.data.image && <Image src={t.data.image} alt={t.data.imageAlt ?? ''} width={480} height={300} fit="cover" />}
-                <div class="card-body">
-                  <h3>{t.data.title}</h3>
-                  <p>{t.data.summary}</p>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+  <div class="container">
+    <div class="groups">
+      {
+        groups.map((g) => (
+          <section class="group">
+            <h2>{g.title}</h2>
+            <ul role="list">
+              {g.links.map((l) => (
+                <li>
+                  <a href={url(l.href)}>
+                    <strong>{l.title}</strong>
+                    {l.items ? (
+                      <span class="items">
+                        {l.items.map((it) => (
+                          <span class="item">{it}</span>
+                        ))}
+                      </span>
+                    ) : (
+                      <span>{l.text}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Software & data</h2>
-        <a href={url('/software/')}>All tools →</a>
-      </div>
-      <ul class="scroll-row" role="list">
-        {
-          featured.map((tool) => (
-            <li>
-              <ToolCard tool={tool} />
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Latest news</h2>
-        <a href={url('/news/')}>All news →</a>
-      </div>
-      <div class="news-list panel">
-        {news.map((post) => <NewsItem post={post} />)}
-      </div>
-    </div>
-  </section>
+    <ul class="more" role="list">
+      <li><a href={url('/people/')}>People</a></li>
+      <li>
+        <a href={url('/news/')}>News</a>
+        {latest && <span class="muted"> · {latest.data.title} ({formatDate(latest.data.date, { year: 'numeric', month: 'short', day: 'numeric' })})</span>}
+      </li>
+      <li><a href={url('/contact/')}>Contact</a></li>
+    </ul>
+  </div>
 
   <HiringBanner />
 </Base>
@@ -86,30 +90,97 @@ const news = (await getNews()).slice(0, 3);
   .hero-inner {
     position: relative;
     z-index: 1;
-    padding-block: var(--space-8);
+    padding-block: var(--space-8) var(--space-6);
   }
   .hero h1 {
-    max-width: 38rem;
-    font-size: clamp(1.75rem, 1.2rem + 2vw, var(--text-3xl));
-    margin-bottom: var(--space-5);
+    max-width: 44rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, var(--text-3xl));
   }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-bottom: var(--space-5);
-  }
-  .section-head h2 {
+  .intro {
+    max-width: var(--prose-width);
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
     margin: 0;
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 48rem) {
+    .groups {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .group {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+  }
+  .group h2 {
     font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
   }
-  .section-head a {
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .group li + li {
+    border-top: 1px solid var(--color-border);
+  }
+  .group a {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--space-3);
+    text-decoration: none;
+    color: inherit;
+  }
+  .group a strong {
+    color: var(--color-accent);
+    font-size: var(--text-base);
+  }
+  .group a strong::after {
+    content: ' →';
+  }
+  .group a:hover strong {
+    text-decoration: underline;
+  }
+  .group a span {
     font-size: var(--text-sm);
-    font-weight: 600;
-    white-space: nowrap;
+    color: var(--color-text-muted);
   }
-  .news-list :global(.news:first-child) {
-    border-top: 0;
+  /* Separate items with a bold accent dot so lists don't read as a sentence. */
+  .group .items {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0;
+    row-gap: 0.15em;
+  }
+  .group .item {
+    white-space: normal;
+  }
+  .group .item:not(:last-child)::after {
+    content: '•';
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 1.15em;
+    line-height: 1;
+    margin-inline: 0.5em;
+  }
+
+  .more {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-sm);
+  }
+  .more a {
+    font-weight: 600;
   }
 </style>
