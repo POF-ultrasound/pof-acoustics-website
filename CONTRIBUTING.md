@@ -10,12 +10,13 @@ Copy a template below, fill it in, and delete the optional lines you don't need.
 
 ## News post
 
-`src/content/news/<year>/<yyyy-mm-dd>-<short-slug>.md`
+`src/content/news/<year>/<yyyy-mm-dd>-<short-slug>.md` (use the date of the event)
 
 ```markdown
 ---
 title: New paper on microbubble shell buckling in JFM
-date: 2026-11-03
+date: 2026-11-03                   # date of the event; news is listed by this date
+updated: 2026-10-20                # optional: when written/edited, shown as a small "Updated on" note
 tags: [paper]                      # e.g. paper, conference, defense, award, team, position
 link: https://doi.org/10.xxxx/xxxx # optional: one outbound link
 linkLabel: Read the paper          # optional, defaults to "Read more"
@@ -46,7 +47,7 @@ aliases: [J. Doe]     # optional: name variants used in author lists (for bold n
 ```
 
 - **Photo:** any reasonably sized JPG or PNG in `src/assets/people/`. The site crops it to a square and resizes it.
-- **Leaving:** set `status: alumni`, optionally add `years: 2021–2025`, and remove the photo and links if the person prefers.
+- **Leaving:** delete their file here (and their photo) and add one line to `src/content/alumni.yaml` (template at the top of that file).
 
 ## Publication
 
@@ -63,14 +64,14 @@ Add the BibTeX entry to `src/content/publications.bib`. You can get it with `cur
 - **Hiding an entry:** add `exclude = {true}`. This keeps it in the file but hides it from the site.
 - **Team names** are bolded automatically. If a name is not bolded, add the variant to that person's `aliases`.
 
-## Software or dataset
+## Software, paper code or dataset
 
 `src/content/tools/<slug>.md`. Add a tool only once it has a tagged release.
 
 ```markdown
 ---
 name: ToolName
-kind: software        # software | dataset
+kind: code            # software (maintained tool) | code (accompanies a paper) | dataset
 summary: One sentence.
 themes: [ultrasound-super-resolution]
 repo: https://github.com/POF-ultrasound/toolname
@@ -87,7 +88,7 @@ citation: |
 Two or three short paragraphs at most. Full documentation belongs in the tool's own repo or docs.
 ```
 
-**Lab tools** (internal or post-processing repos, shown as a compact list): add an entry to `src/content/lab-tools.yaml`.
+**Lab tools** (internal repos used in the lab, not released as public software; shown as small cards, with a lock when `private: true`): add an entry to `src/content/lab-tools.yaml`. Public software belongs in `src/content/tools/` only when it accompanies a published paper or is maintained by the team.
 
 ## Open position
 
@@ -104,9 +105,33 @@ expires: 2026-12-31
 Optional short paragraph.
 ```
 
+## PhD thesis
+
+Add an entry to `src/content/theses.yaml` when someone defends (the template is at the top of the file), and put the front cover image in `src/assets/theses/`; it appears in the covers mosaic on `/theses/`. Current PhD candidates appear there automatically as "in progress", using the `topic` from their person file. Also move them from `src/content/people/` to `src/content/alumni.yaml` with `phd: <year>`; the People page then links their name to the thesis.
+
+## Expertise
+
+`src/content/expertise/<slug>.md`: what the team is good at (methods, algorithms, software), as opposed to the research themes below.
+
+```markdown
+---
+title: Imaging & signal-processing algorithms
+summary: One or two sentences.
+tools: [proteus]          # optional: related files in src/content/tools/
+links:                    # optional: papers, other code (our repos, external packages)
+  - label: j-Wave (UCL)
+    url: https://github.com/ucl-bug/jwave
+  - label: j-Wave-US
+    url: https://github.com/POF-ultrasound/jwaveus
+    private: true          # shows a lock instead of the ↗ arrow
+keywords: [Beamforming, Super-resolution]   # optional tags
+order: 2
+---
+```
+
 ## Research theme / project
 
-- **Themes:** `src/content/themes/<id>.md` (`title`, `summary`, `order`, optional `image`), with a short body underneath.
+- **Themes:** `src/content/themes/<id>.md` (`title`, `summary`, `order`, optional `image`). The Research page only shows the title, summary and figure. A figure taken from a paper must be openly licensed (e.g. CC BY 4.0; not the IEEE/Elsevier publisher version unless open access) and credited with `imageCredit` and `imageCreditUrl`. Without an image, a placeholder is shown.
 - **Projects:** `src/content/projects/<slug>.md` (`title`, `summary`, `themes`, `funder`, optional `funderLogo`, `start`, `end`, `url`).
 
 ## Teaching & recurring events
