@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import PersonCard from '../components/PersonCard.astro';
-import { getPeople, peopleGroups } from '../lib/content';
+import { getPeople, getAlumni, getTheses, peopleGroups } from '../lib/content';
+import { url } from '../lib/url';
 
-const current = await getPeople('current');
-const alumni = await getPeople('alumni');
+const current = await getPeople();
+const alumni = await getAlumni();
 const groups = peopleGroups
   .map((g) => ({ ...g, people: current.filter((p) => p.data.group === g.key) }))
   .filter((g) => g.people.length > 0);
+const thesisOf = Object.fromEntries((await getTheses()).completed.map((t) => [t.author, t]));
 ---
 
 <Base title="People" description="Members of the POF Acoustics team.">
@@ -31,20 +33,29 @@ const groups = peopleGroups
 
     {
       alumni.length > 0 && (
-        <details class="alumni">
-          <summary>
+        <section class="alumni">
+          <div class="alumni-head">
             <h2>Alumni ({alumni.length})</h2>
-          </summary>
+            <a href={url('/theses/')}>All PhD theses →</a>
+          </div>
           <ul>
-            {alumni.map((a) => (
-              <li>
-                <strong>{a.data.name}</strong>
-                {a.data.topic && <span class="muted"> — {a.data.topic}</span>}
-                {a.data.years && <span class="muted"> ({a.data.years})</span>}
-              </li>
-            ))}
+            {alumni.map((a) => {
+              const thesis = thesisOf[a.data.name];
+              const topic = a.data.topic ?? thesis?.title;
+              return (
+                <li>
+                  <strong>{a.data.name}</strong>
+                  <span class="muted"> (PhD {a.data.phd})</span>
+                  {topic && (
+                    <span class="topic">
+                      {thesis?.url ? <a href={thesis.url}>{topic}</a> : <span class="muted">{topic}</span>}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-        </details>
+        </section>
       )
     }
   </div>
@@ -68,32 +79,31 @@ const groups = peopleGroups
     border-top: 1px solid var(--color-border);
     padding-top: var(--space-5);
   }
-  .alumni summary {
-    cursor: pointer;
-    list-style: none;
+  .alumni-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
   }
-  .alumni summary::-webkit-details-marker {
-    display: none;
-  }
-  .alumni summary h2 {
-    display: inline;
-  }
-  .alumni summary h2::after {
-    content: ' +';
-    color: var(--color-text-muted);
-  }
-  .alumni[open] summary h2::after {
-    content: ' −';
+  .alumni-head a {
+    font-size: var(--text-sm);
+    font-weight: 600;
   }
   .alumni ul {
-    columns: 2 18rem;
+    columns: 2 22rem;
+    column-gap: var(--space-6);
     padding: 0;
     list-style: none;
     margin-top: var(--space-4);
   }
   .alumni li {
     break-inside: avoid;
-    padding-block: var(--space-1);
+    padding-block: var(--space-2);
     font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  .topic {
+    display: block;
+    font-size: var(--text-xs);
   }
 </style>
