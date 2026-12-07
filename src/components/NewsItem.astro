@@ -18,6 +18,7 @@ const d = post.data;
   <div>
     <h3>{d.title}</h3>
     <div class="body"><Content /></div>
+    {d.updated && <p class="updated">Updated on {formatDate(d.updated)}</p>}
     {
       d.link && (
         <a class="out" href={d.link}>
@@ -67,6 +68,11 @@ const d = post.data;
   }
   .compact .body :global(p) {
     font-size: var(--text-sm);
+  }
+  .updated {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
   }
   .out {
     font-size: var(--text-sm);
