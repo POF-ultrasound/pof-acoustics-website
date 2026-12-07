@@ -3,7 +3,7 @@
 Source of the public website of the ultrasound & acoustics team in the [Physics of Fluids group](https://pof.tnw.utwente.nl), University of Twente.
 
 - **Live (temporary address):** https://pof-ultrasound.github.io/pof-acoustics-website/
-- **Final address:** pof-acoustics.utwente.nl (requested, not live yet)
+- **Final address:** pof-acoustics.utwente.nl (requested, not live yet; see [Using a custom domain](#using-a-custom-domain-eg-pof-acousticsutwentenl))
 
 ## I want to…
 
@@ -43,14 +43,14 @@ npm run build && npm run preview
 - `.github/workflows/preview.yml` publishes each pull request under `pr-preview/pr-<n>/` and removes it when the PR closes.
 - `scripts/make-proteus-thumb.mjs` regenerates the PROTEUS card image. Run it with `node`.
 
-## When pof-acoustics.utwente.nl is ready
+## Using a custom domain (e.g. pof-acoustics.utwente.nl)
 
-Ask UT ICT for a CNAME record from `pof-acoustics.utwente.nl` to `pof-ultrasound.github.io`. Then:
+1. **DNS:** at the domain's DNS provider (for `*.utwente.nl`: ask UT ICT), create a CNAME record from the domain to `pof-ultrasound.github.io`.
+2. **Repository variable:** in Settings → Secrets and variables → Actions → Variables, add `CUSTOM_DOMAIN` with the bare domain, e.g. `pof-acoustics.utwente.nl` (no `https://`, no trailing slash).
+3. **Deploy:** run the Deploy workflow (Actions → Deploy → Run workflow) or merge anything into `main`. The build then targets the domain root and writes the `CNAME` file GitHub Pages needs; PR previews move to `https://<domain>/pr-preview/pr-<n>/`.
+4. **HTTPS:** in Settings → Pages, check that the custom domain shows as verified, then tick "Enforce HTTPS" (the certificate can take up to an hour after DNS propagates).
 
-1. Add the file `public/CNAME` containing `pof-acoustics.utwente.nl`.
-2. In Settings → Secrets and variables → Actions → Variables, set `SITE_URL=https://pof-acoustics.utwente.nl` and `SITE_BASE_PATH=/`.
-3. In `.github/workflows/preview.yml`, set `SITE` to `https://pof-acoustics.utwente.nl` and `BASE_PATH` to `/pr-preview/pr-${{ github.event.number }}/`.
-4. In Settings → Pages, enter the custom domain and tick "Enforce HTTPS".
+To go back to the github.io address, delete the `CUSTOM_DOMAIN` variable and redeploy. Don't add `public/CNAME` by hand: the workflow handles it, and a stale file would redirect the site to a domain that may not resolve.
 
 ## Licence
 
