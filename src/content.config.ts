@@ -12,8 +12,29 @@ const themes = defineCollection({
       summary: z.string(),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      // Source of a figure taken from a paper. Only reuse figures under an
+      // open licence (e.g. CC BY 4.0) and always credit them.
+      imageCredit: z.string().optional(),
+      imageCreditUrl: z.url().optional(),
       order: z.number().default(100),
     }),
+});
+
+// What we are good at (methods, algorithms, software), as opposed to the
+// research questions we study (themes). Shown on /expertise/ and the homepage.
+const expertise = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/expertise' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    // Related software/datasets, by file name in src/content/tools/.
+    tools: z.array(reference('tools')).default([]),
+    // Short keywords shown as tags, e.g. [GPU, Python, MATLAB].
+    keywords: z.array(z.string()).default([]),
+    // Papers and code (our repos or external packages). `private: true` shows a lock.
+    links: z.array(z.object({ label: z.string(), url: z.url(), private: z.boolean().default(false) })).default([]),
+    order: z.number().default(100),
+  }),
 });
 
 const projects = defineCollection({
@@ -37,7 +58,8 @@ const tools = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      kind: z.enum(['software', 'dataset']),
+      // software = maintained tool (e.g. PROTEUS); code = code accompanying a paper; dataset.
+      kind: z.enum(['software', 'code', 'dataset']),
       summary: z.string(),
       image: image().optional(),
       imageAlt: z.string().optional(),
@@ -72,8 +94,6 @@ const people = defineCollection({
       group: z.enum(['pi', 'postdoc', 'phd', 'support', 'student']),
       role: z.string(),
       topic: z.string().optional(),
-      status: z.enum(['current', 'alumni']).default('current'),
-      years: z.string().optional(),
       photo: image().optional(),
       // Where to crop the square photo: 'top' (default, suits headshots), 'attention' (auto),
       // 'top', 'center', 'bottom', 'left', 'right', 'right top', ...
@@ -88,12 +108,44 @@ const people = defineCollection({
     }),
 });
 
+// Alumni: all in one file, one line per person (src/content/alumni.yaml).
+const alumni = defineCollection({
+  loader: file('./src/content/alumni.yaml'),
+  schema: z.object({
+    name: z.string(),
+    phd: z.number(),
+    aliases: z.array(z.string()).default([]),
+    topic: z.string().optional(),
+  }),
+});
+
+// Completed PhD theses. Ongoing theses are generated from current PhD
+// candidates in src/content/people/ (their `topic` is the working title).
+const theses = defineCollection({
+  loader: file('./src/content/theses.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      author: z.string(),
+      title: z.string(),
+      year: z.number(),
+      // Link to the online manuscript (DOI, UT repository, ...).
+      url: z.url().optional(),
+      // Awarding university, when not the University of Twente.
+      institution: z.string().optional(),
+      // Optional scan of the real cover; otherwise a typographic cover is drawn.
+      cover: image().optional(),
+    }),
+});
+
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Date of the event (defense, conference, publication). The list is sorted by it.
       date: z.coerce.date(),
+      // Optional: when the post was written or last edited, shown as a small note.
+      updated: z.coerce.date().optional(),
       tags: z.array(z.string()).default([]),
       link: z.url().optional(),
       linkLabel: z.string().optional(),
@@ -131,4 +183,4 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { themes, projects, tools, labTools, people, news, positions, teaching, events };
+export const collections = { themes, expertise, theses, projects, tools, labTools, people, alumni, news, positions, teaching, events };

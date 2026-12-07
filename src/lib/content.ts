@@ -10,7 +10,9 @@ export async function getProjects() {
   return (await getCollection('projects')).sort(byOrder);
 }
 
-export async function getTools(kind?: 'software' | 'dataset') {
+export const kindLabel = { software: 'Software', code: 'Paper code', dataset: 'Dataset' } as const;
+
+export async function getTools(kind?: 'software' | 'code' | 'dataset') {
   const tools = await getCollection('tools', (t) => !kind || t.data.kind === kind);
   return tools.sort(byOrder);
 }
@@ -38,12 +40,45 @@ export const peopleGroups = [
 
 const surname = (name: string) => name.trim().split(/\s+/).slice(1).join(' ').replace(/^(de|van|van der|van den)\s+/i, '');
 
-export async function getPeople(status: 'current' | 'alumni' = 'current') {
-  const people = await getCollection('people', (p) => p.data.status === status);
+export async function getPeople() {
+  const people = await getCollection('people');
   return people.sort((a, b) => a.data.order - b.data.order || surname(a.data.name).localeCompare(surname(b.data.name)));
 }
 
+// Most recent PhD first.
+export async function getAlumni() {
+  const alumni = await getCollection('alumni');
+  return alumni.sort((a, b) => b.data.phd - a.data.phd || surname(a.data.name).localeCompare(surname(b.data.name)));
+}
+
 export async function getTeamNames() {
-  const people = await getCollection('people');
-  return people.flatMap((p) => [p.data.name, ...p.data.aliases]);
+  const all = [...(await getCollection('people')), ...(await getCollection('alumni'))];
+  return all.flatMap((p) => [p.data.name, ...p.data.aliases]);
+}
+
+export async function getExpertise() {
+  return (await getCollection('expertise')).sort(byOrder);
+}
+
+export type Thesis = {
+  id: string;
+  author: string;
+  title: string;
+  year?: number;
+  url?: string;
+  institution?: string;
+  cover?: import('astro').ImageMetadata;
+  ongoing: boolean;
+};
+
+// Completed theses from theses.yaml (newest first), plus one "in progress"
+// entry per current PhD candidate, using their topic as working title.
+export async function getTheses(): Promise<{ ongoing: Thesis[]; completed: Thesis[] }> {
+  const completed = (await getCollection('theses'))
+    .map((t) => ({ id: t.id, ...t.data, ongoing: false }))
+    .sort((a, b) => b.year - a.year || surname(a.author).localeCompare(surname(b.author)));
+  const ongoing = (await getPeople())
+    .filter((p) => p.data.group === 'phd')
+    .map((p) => ({ id: p.id, author: p.data.name, title: p.data.topic ?? 'PhD research', ongoing: true }));
+  return { ongoing, completed };
 }
