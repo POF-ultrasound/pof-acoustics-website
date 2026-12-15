@@ -1,10 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// SITE and BASE_PATH are overridden in CI for PR previews
-// (served from https://<org>.github.io/<repo>/pr-<n>/).
+// SITE and BASE_PATH are set in CI (see .github/workflows/);
+// PR previews are served under /pr-preview/pr-<n>/.
 export default defineConfig({
-  site: process.env.SITE ?? 'https://pof-acoustics.utwente.nl',
+  site: process.env.SITE ?? 'https://pof-acoustics.tnw.utwente.nl',
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
   build: { format: 'directory' },

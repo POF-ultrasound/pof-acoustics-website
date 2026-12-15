@@ -2,8 +2,7 @@
 
 Source of the public website of the ultrasound & acoustics team in the [Physics of Fluids group](https://pof.tnw.utwente.nl), University of Twente.
 
-- **Live (temporary address):** https://pof-ultrasound.github.io/pof-acoustics-website/
-- **Final address:** pof-acoustics.utwente.nl (requested, not live yet; see [Using a custom domain](#using-a-custom-domain-eg-pof-acousticsutwentenl))
+- **Live:** https://pof-acoustics.tnw.utwente.nl (hosted on the UT Plesk server; see [Hosting](#hosting))
 
 ## I want to…
 
@@ -39,18 +38,20 @@ npm run build && npm run preview
 ## How it works
 
 - Static site built with [Astro](https://astro.build). There are no external requests, cookies or analytics, and fonts are self-hosted.
-- `.github/workflows/deploy.yml` builds `main` and publishes it to the `gh-pages` branch, which is served by GitHub Pages. Each run also attaches `site-for-ut-portal`, a build for the domain root that can be uploaded by hand if the UT domain cannot point to GitHub.
+- `.github/workflows/deploy.yml` builds `main` and publishes it to the `gh-pages` branch, which the UT Plesk server deploys.
 - `.github/workflows/preview.yml` publishes each pull request under `pr-preview/pr-<n>/` and removes it when the PR closes.
 - `scripts/make-proteus-thumb.mjs` regenerates the PROTEUS card image. Run it with `node`.
 
-## Using a custom domain (e.g. pof-acoustics.utwente.nl)
+## Hosting
 
-1. **DNS:** at the domain's DNS provider (for `*.utwente.nl`: ask UT ICT), create a CNAME record from the domain to `pof-ultrasound.github.io`.
-2. **Repository variable:** in Settings → Secrets and variables → Actions → Variables, add `CUSTOM_DOMAIN` with the bare domain, e.g. `pof-acoustics.utwente.nl` (no `https://`, no trailing slash).
-3. **Deploy:** run the Deploy workflow (Actions → Deploy → Run workflow) or merge anything into `main`. The build then targets the domain root and writes the `CNAME` file GitHub Pages needs; PR previews move to `https://<domain>/pr-preview/pr-<n>/`.
-4. **HTTPS:** in Settings → Pages, check that the custom domain shows as verified, then tick "Enforce HTTPS" (the certificate can take up to an hour after DNS propagates).
+The site is served from the UT Plesk server at https://pof-acoustics.tnw.utwente.nl.
 
-To go back to the github.io address, delete the `CUSTOM_DOMAIN` variable and redeploy. Don't add `public/CNAME` by hand: the workflow handles it, and a stale file would redirect the site to a domain that may not resolve.
+- **Build:** the repository variable `CUSTOM_DOMAIN` (Settings → Secrets and variables → Actions → Variables) is set to `pof-acoustics.tnw.utwente.nl`. Builds then target the domain root, and PR previews land at `https://pof-acoustics.tnw.utwente.nl/pr-preview/pr-<n>/`.
+- **Plesk:** in Websites & Domains → Git, the repository deploys the **`gh-pages`** branch (not `main`, which is only source code) to `httpdocs`, in automatic mode.
+- **Webhook:** the Plesk webhook URL (shown in the Plesk Git settings) is registered under GitHub Settings → Webhooks for push events. Every push to `gh-pages` then redeploys the site within a minute.
+- `public/.htaccess` serves the site's own 404 page and disables directory listings.
+
+If the site stops updating, check that the Deploy workflow succeeded, then click **Pull updates** in Plesk. If old files linger, empty `httpdocs` and deploy again: Plesk adds and overwrites files but does not delete them.
 
 ## Licence
 
