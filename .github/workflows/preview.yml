@@ -1,9 +1,7 @@
 name: PR preview
 
-# Publishes each pull request to
-# https://pof-ultrasound.github.io/pof-acoustics-website/pr-preview/pr-<n>/
-# (or https://<CUSTOM_DOMAIN>/pr-preview/pr-<n>/ once a custom domain is set;
-# see deploy.yml)
+# Publishes each pull request to https://<CUSTOM_DOMAIN>/pr-preview/pr-<n>/
+# (via the gh-pages branch, which the UT Plesk server pulls; see deploy.yml)
 # and comments the link on the PR. The preview is removed when the PR closes.
 
 on:

@@ -3,7 +3,7 @@
 Agreed design for the public website of the acoustics/ultrasound team of the Physics of Fluids (POF) group, University of Twente.
 
 - Repo: https://github.com/POF-ultrasound/pof-acoustics-website (public)
-- Domain: `pof-acoustics.utwente.nl` (requested)
+- Domain: `pof-acoustics.tnw.utwente.nl` (UT Plesk server)
 - Language: English only
 
 ## Purpose
@@ -22,11 +22,10 @@ Rule of thumb: **concise and long-lived**. Everything except News, Publications 
 - **Astro** static site. All content lives in Markdown/YAML files, so editors never touch layout code.
 - Design tokens (colours, fonts, spacing, radii) live in one `theme.css`.
 - `main` is protected: every change goes through a PR with at least one approval.
-- PR previews come from GitHub Actions (`pr-preview-action`), published under `…github.io/pof-acoustics-website/pr-<n>/` with the link posted on the PR.
+- PR previews come from GitHub Actions (`pr-preview-action`), published under `/pr-preview/pr-<n>/` with the link posted on the PR.
 - Production deploys automatically on merge:
-  - If UT ICT agrees to a CNAME, the site is served from GitHub Pages.
-  - Otherwise, each merge produces an upload-ready build that one of the 2–3 portal holders uploads to the UT portal.
-  - The site itself works the same either way.
+  - GitHub Actions builds `main` into the `gh-pages` branch.
+  - The UT Plesk server pulls `gh-pages` into `httpdocs` (Plesk Git, triggered by a GitHub webhook).
 - Only free, open-source tools the team controls.
 - `CONTRIBUTING.md` holds copy-paste templates (news post, person, publication, tool, position) and a short PR checklist. No other tooling: no issue templates, no bots.
 
