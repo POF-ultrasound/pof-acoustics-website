@@ -1,5 +1,16 @@
 % Team publications — single source of truth for the Publications page.
-% Seeded from the PIs' ORCID records (2022+) via Crossref, filtered to the team's themes.
+% Seeded from the PIs' ORCID records (2022+) via Crossref.
+%
+% Which papers to list (see CONTRIBUTING.md):
+%   - at least one current team member is an author (alumni papers count when
+%     a current member is a co-author), and
+%   - the paper is on one of our current research themes. Papers where a PI is
+%     only a collaborator on an unrelated topic are not listed.
+%   Hide a paper with `exclude = {true}` and a one-line `% Excluded:` reason.
+%
+% Authors: "Last, First" with particles in the last name, e.g.
+%   de Korte, Chris L. / Groot Jebbink, Erik / van der Hoek, Jan L.
+%
 % Custom fields:
 %   themes  = {microbubble-dynamics, ultrasound-super-resolution, contrast-enhanced-ultrasound, cavitation}
 %   exclude = {true}        hide an entry without deleting it
@@ -18,7 +29,7 @@
 
 @article{Rezaei_2026a,
   title = {Microbubble-based measurement of shear and loss moduli in polyacrylamide hydrogels at MHz frequencies},
-  author = {Rezaei, Ali and Dijs, Kay and Fernandez Rivas, David and Snoeijer, Jacco H. and Versluis, Michel and Lajoinie, Guillaume},
+  author = {Rezaei, Ali and Dijs, Kay and Fernández Rivas, David and Snoeijer, Jacco H. and Versluis, Michel and Lajoinie, Guillaume},
   journal = {Soft Matter},
   year = {2026},
   volume = {22},
@@ -53,8 +64,8 @@
 
 @article{van_den_Broek_2026,
   title = {Accurate Sizing of Monodisperse Microbubble Suspensions by Optical Attenuation Spectroscopy},
-  author = {van den Broek, Martin R.P. and Sikkema, Hidde G. and Satpathi, Niladri S. and Kleinsmit, Loes and van den Berg, Albert and Versluis, Michel and Segers, Tim},
-  journal = {Ultrasound in Medicine &amp; Biology},
+  author = {van den Broek, Martin R. P. and Sikkema, Hidde G. and Satpathi, Niladri S. and Kleinsmit, Loes and van den Berg, Albert and Versluis, Michel and Segers, Tim},
+  journal = {Ultrasound in Medicine \& Biology},
   year = {2026},
   volume = {52},
   number = {2},
@@ -65,8 +76,8 @@
 
 @article{van_den_Broek_2026a,
   title = {Role of Cell Culture Scaffold Stiffness on Sonoporation Efficiency},
-  author = {van den Broek, Martin R.P. and Klassen, Robyn and Versluis, Michel and Yu, Alfred C.H. and Segers, Tim},
-  journal = {Ultrasound in Medicine &amp; Biology},
+  author = {van den Broek, Martin R. P. and Klassen, Robyn and Versluis, Michel and Yu, Alfred C. H. and Segers, Tim},
+  journal = {Ultrasound in Medicine \& Biology},
   year = {2026},
   volume = {52},
   number = {2},
@@ -134,8 +145,8 @@
 }
 
 @article{Nawijn_2025,
-  title = {Frequency-Domain Decoding of Cascaded Dual- Polarity Waves for Ultrafast Ultrasound Imaging},
-  author = {Nawijn, Charlotte L. and de Bakker, Joosje M. K. and Segers, Tim and Korte, Chris L. de and Versluis, Michel and Saris, Anne E. C. M. and Lajoinie, Guillaume},
+  title = {Frequency-Domain Decoding of Cascaded Dual-Polarity Waves for Ultrafast Ultrasound Imaging},
+  author = {Nawijn, Charlotte L. and de Bakker, Joosje M. K. and Segers, Tim and de Korte, Chris L. and Versluis, Michel and Saris, Anne E. C. M. and Lajoinie, Guillaume},
   journal = {IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control},
   year = {2025},
   volume = {72},
@@ -181,9 +192,11 @@
   themes = {contrast-enhanced-ultrasound},
 }
 
+% Excluded: vascular blood-flow imaging review, not a current research theme.
 @inproceedings{Ruisch_2025,
+  exclude = {true},
   title = {Vascular Blood Flow Imaging: Pushing Boundaries, Shaping the Future},
-  author = {Ruisch, Janna and van de Velde, Lennart and de Korte, Chris L. and Holewijn, Suzanne and Jebbink, Erik Groot and Versluis, Michel and Saris, Anne E.C.M. and Reijnen, Michel M. P.J.},
+  author = {Ruisch, Janna and van de Velde, Lennart and de Korte, Chris L. and Holewijn, Suzanne and Groot Jebbink, Erik and Versluis, Michel and Saris, Anne E. C. M. and Reijnen, Michel M. P. J.},
   booktitle = {2025 IEEE International Ultrasonics Symposium (IUS)},
   year = {2025},
   pages = {1–9},
@@ -193,7 +206,7 @@
 @article{Spiekhout_2025,
   title = {Ambient Pressure Sensitivity of Subharmonic Vibrating Single Microbubbles},
   author = {Spiekhout, Sander and Wang, Yuchen and Segers, Tim and Kooiman, Klazina and Versluis, Michel and Voorneveld, Jason and de Jong, Nico and Bosch, Johannes G.},
-  journal = {Ultrasound in Medicine &amp; Biology},
+  journal = {Ultrasound in Medicine \& Biology},
   year = {2025},
   volume = {51},
   number = {6},
@@ -215,8 +228,8 @@
 
 @article{Nawijn_2024,
   title = {High-Speed Optical Characterization of Protein-and-Nanoparticle–Stabilized Microbubbles for Ultrasound-Triggered Drug Release},
-  author = {Nawijn, Charlotte L. and Segers, Tim and Lajoinie, Guillaume and Berg, Sigrid and Snipstad, Sofie and Davies, Catharina de Lange and Versluis, Michel},
-  journal = {Ultrasound in Medicine &amp; Biology},
+  author = {Nawijn, Charlotte L. and Segers, Tim and Lajoinie, Guillaume and Berg, Sigrid and Snipstad, Sofie and de Lange Davies, Catharina and Versluis, Michel},
+  journal = {Ultrasound in Medicine \& Biology},
   year = {2024},
   volume = {50},
   number = {8},
@@ -240,7 +253,7 @@
 @article{van_den_Broek_2024,
   title = {Functionalized monodisperse microbubble production: microfluidic method for fast, controlled, and automated removal of excess coating material},
   author = {van den Broek, M. R. P. and Versluis, M. and van den Berg, A. and Segers, T.},
-  journal = {Microsystems &amp; Nanoengineering},
+  journal = {Microsystems \& Nanoengineering},
   year = {2024},
   volume = {10},
   number = {1},
@@ -250,7 +263,7 @@
 
 @article{Spiekhout_2024,
   title = {Are monodisperse phospholipid-coated microbubbles “mono-acoustic?”},
-  author = {Spiekhout, Sander and van Elburg, Benjamin and Voorneveld, Jason and Jong, Nico de and Versluis, Michel and Bosch, Johannes G. and Segers, Tim},
+  author = {Spiekhout, Sander and van Elburg, Benjamin and Voorneveld, Jason and de Jong, Nico and Versluis, Michel and Bosch, Johannes G. and Segers, Tim},
   journal = {Applied Physics Letters},
   year = {2024},
   volume = {124},
@@ -314,7 +327,9 @@
   themes = {ultrasound-super-resolution},
 }
 
+% Excluded: luminescence thermometry, PIs as collaborators on an unrelated topic.
 @article{Michels_2022,
+  exclude = {true},
   title = {A theoretical framework for acoustically produced luminescence: From thermometry to ultrasound pressure field mapping},
   author = {Michels, Simon E. and Lajoinie, Guillaume and Hedayatrasa, Saeid and Versluis, Michel and Kersemans, Mathias and Smet, Philippe F.},
   journal = {Journal of Luminescence},
@@ -325,10 +340,12 @@
   themes = {cavitation},
 }
 
+% Excluded: echo-PIV blood-flow velocimetry, not a current research theme.
 @article{Engelhard_2022,
+  exclude = {true},
   title = {Blood Flow Quantification with High-Frame-Rate, Contrast-Enhanced Ultrasound Velocimetry in Stented Aortoiliac Arteries: In Vivo Feasibility},
-  author = {Engelhard, Stefan and van Helvert, Majorie and Voorneveld, Jason and Bosch, Johan G. and Lajoinie, Guillaume and Jebbink, Erik Groot and Reijnen, Michel M.P.J. and Versluis, Michel},
-  journal = {Ultrasound in Medicine &amp; Biology},
+  author = {Engelhard, Stefan and van Helvert, Majorie and Voorneveld, Jason and Bosch, Johan G. and Lajoinie, Guillaume and Groot Jebbink, Erik and Reijnen, Michel M. P. J. and Versluis, Michel},
+  journal = {Ultrasound in Medicine \& Biology},
   year = {2022},
   volume = {48},
   number = {8},
@@ -349,7 +366,9 @@
   themes = {microbubble-dynamics},
 }
 
+% Excluded: arthritis theranostics, PIs as collaborators on an unrelated topic.
 @article{Deprez_2022,
+  exclude = {true},
   title = {Evaluation of Liposome-Loaded Microbubbles as a Theranostic Tool in a Murine Collagen-Induced Arthritis Model},
   author = {Deprez, Joke and Roovers, Silke and Lajoinie, Guillaume and Dewitte, Heleen and Decruy, Tine and Coudenys, Julie and Descamps, Benedicte and Vanhove, Christian and Versluis, Michel and Elewaut, Dirk and Jacques, Peggy and De Smedt, Stefaan C. and Lentacker, Ine},
   journal = {Scientia Pharmaceutica},
@@ -361,7 +380,9 @@
   themes = {microbubble-dynamics},
 }
 
+% Excluded: echo-PIV blood-flow velocimetry, not a current research theme.
 @article{van_Helvert_2022,
+  exclude = {true},
   title = {High-frame-rate contrast-enhanced ultrasound particle image velocimetry in patients with a stented superficial femoral artery: a feasibility study},
   author = {van Helvert, Majorie and Engelhard, Stefan and Voorneveld, Jason and van der Vee, Marije and Bosch, Johan G. and Versluis, Michel and Groot Jebbink, Erik and Reijnen, Michel M. P. J.},
   journal = {European Radiology Experimental},
