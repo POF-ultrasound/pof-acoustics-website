@@ -94,6 +94,8 @@ const people = defineCollection({
       group: z.enum(['pi', 'postdoc', 'phd', 'support', 'student']),
       role: z.string(),
       topic: z.string().optional(),
+      // Year they joined the team; their names are bolded in Publications from then on.
+      since: z.number().optional(),
       photo: image().optional(),
       // Where to crop the square photo: 'top' (default, suits headshots), 'attention' (auto),
       // 'top', 'center', 'bottom', 'left', 'right', 'right top', ...
@@ -114,6 +116,9 @@ const alumni = defineCollection({
   schema: z.object({
     name: z.string(),
     phd: z.number(),
+    // Years in the team, for bolding in Publications. Default: phd - 4 to phd.
+    from: z.number().optional(),
+    to: z.number().optional(),
     aliases: z.array(z.string()).default([]),
     topic: z.string().optional(),
   }),

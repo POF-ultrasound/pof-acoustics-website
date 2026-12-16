@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getPublications, teamMatcher, formatAuthor } from '../lib/bibtex';
-import { getThemes, getTeamNames } from '../lib/content';
+import { getPublications, teamMatcher, formatVenue } from '../lib/bibtex';
+import { getThemes, getTeamMembers } from '../lib/content';
 
 const pubs = getPublications();
 const themes = await getThemes();
-const isTeam = teamMatcher(await getTeamNames());
+const isTeam = teamMatcher(await getTeamMembers());
 const themeTitle = Object.fromEntries(themes.map((t) => [t.id, t.data.title]));
 const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
 // Untagged entries are flagged in dev and PR previews only, never in production.
@@ -16,7 +16,7 @@ const showCurationHints = import.meta.env.DEV || import.meta.env.BASE_URL !== '/
   <div class="container">
     <header class="page-header">
       <h1>Publications</h1>
-      <p>Selected peer-reviewed work since 2022. Team members in bold.</p>
+      <p>Peer-reviewed papers since 2022 by current team members and alumni, on our research themes. Names in bold were in the team when the paper appeared.</p>
     </header>
 
     <div class="filters" role="group" aria-label="Filter by research theme">
@@ -39,17 +39,17 @@ const showCurationHints = import.meta.env.DEV || import.meta.env.BASE_URL !== '/
               .filter((p) => p.year === year)
               .map((p) => (
                 <li data-themes={p.themes.join(' ')}>
-                  <p class="title">{p.title}</p>
+                  <p class="title">{p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}</p>
                   <p class="authors">
                     {p.authors.map((a, i) => (
                       <>
-                        {isTeam(a) ? <strong>{formatAuthor(a)}</strong> : formatAuthor(a)}
+                        {isTeam(a, p.year) ? <strong>{a.name}</strong> : a.name}
                         {i < p.authors.length - 1 ? ', ' : ''}
                       </>
                     ))}
                   </p>
                   <p class="venue">
-                    <em>{p.venue}</em>{[p.volume, p.pages].filter(Boolean).map((x) => `, ${x}`).join('')} ({p.year})
+                    <em>{p.venue}</em>{formatVenue(p) && `, ${formatVenue(p)}`} ({p.year})
                   </p>
                   <p class="links">
                     {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI</a>}
@@ -143,6 +143,14 @@ const showCurationHints = import.meta.env.DEV || import.meta.env.BASE_URL !== '/
   .title {
     font-weight: 600;
     line-height: 1.4;
+  }
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
   }
   .authors,
   .venue {

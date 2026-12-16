@@ -51,9 +51,18 @@ export async function getAlumni() {
   return alumni.sort((a, b) => b.data.phd - a.data.phd || surname(a.data.name).localeCompare(surname(b.data.name)));
 }
 
-export async function getTeamNames() {
-  const all = [...(await getCollection('people')), ...(await getCollection('alumni'))];
-  return all.flatMap((p) => [p.data.name, ...p.data.aliases]);
+// Team members with the years they were in the team (bold names in Publications).
+export async function getTeamMembers(): Promise<import('./bibtex').Member[]> {
+  const current = (await getCollection('people')).map((p) => ({
+    names: [p.data.name, ...p.data.aliases],
+    from: p.data.since,
+  }));
+  const alumni = (await getCollection('alumni')).map((a) => ({
+    names: [a.data.name, ...a.data.aliases],
+    from: a.data.from ?? a.data.phd - 4,
+    to: a.data.to ?? a.data.phd,
+  }));
+  return [...current, ...alumni];
 }
 
 export async function getExpertise() {
