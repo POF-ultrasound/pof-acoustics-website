@@ -60,9 +60,15 @@ Add the BibTeX entry to `src/content/publications.bib`. You can get it with `cur
   pdf = {https://...},                           % optional, open-access version
 ```
 
+**Which papers to list:**
+- At least one **current team member** is an author. Alumni papers count when a current member is a co-author.
+- The paper is on one of our **current research themes**. Papers where a PI is only a collaborator on an unrelated topic are not listed.
+
+**Author names:** write them as `Last, First`, with particles in the last name: `de Korte, Chris L.`, `Groot Jebbink, Erik`, `van der Hoek, Jan L.`. Crossref sometimes returns `Korte, Chris L. de` or `Jebbink, Erik Groot`; fix those by hand. The site shows initials and surname (`C. L. de Korte`), spelled the same way in every paper.
+
 - **Fixing an entry:** edit the fields directly.
-- **Hiding an entry:** add `exclude = {true}`. This keeps it in the file but hides it from the site.
-- **Team names** are bolded automatically. If a name is not bolded, add the variant to that person's `aliases`.
+- **Hiding an entry:** add `exclude = {true}` and a `% Excluded: <reason>` comment line above it. This keeps it in the file but hides it from the site.
+- **Bold names:** an author is bold when they were in the team when the paper appeared, give or take one year. Current members count from `since` in their person file (or always, if not set); alumni from `from` to `to` in `alumni.yaml` (default: their PhD year minus 4, to their PhD year). If a name is not bolded, add the variant to that person's `aliases`.
 
 ## Software, paper code or dataset
 
