@@ -6,6 +6,8 @@ import path from 'node:path';
 export interface Author {
   first: string;
   last: string;
+  // Display form, e.g. "C. L. de Korte". Same spelling across all publications.
+  name: string;
 }
 
 export interface Publication {
@@ -82,7 +84,9 @@ function clean(s = ''): string {
     .trim();
 }
 
-function parseAuthors(s = ''): Author[] {
+// Authors must be written "Last, First" in the .bib, with particles in the
+// last name: "de Korte, Chris L.", "Groot Jebbink, Erik", "van der Hoek, Jan L.".
+function parseAuthors(s = ''): Omit<Author, 'name'>[] {
   return s
     .split(/\s+and\s+/)
     .map((a) => clean(a))
@@ -97,18 +101,68 @@ function parseAuthors(s = ''): Author[] {
     });
 }
 
+// "Chris L." -> "C. L.", "Martin R.P." -> "M. R. P.", "Erik-Jan" -> "E.-J."
+export function initials(first: string): string {
+  return first
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) =>
+      word
+        .split('-')
+        .map((part) =>
+          part
+            .split('.')
+            .filter(Boolean)
+            .map((p) => `${p[0].toUpperCase()}.`)
+            .join(' '),
+        )
+        .filter(Boolean)
+        .join('-'),
+    )
+    .join(' ');
+}
+
+const norm = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+const personKey = (last: string, first: string) => `${norm(last)}|${norm(first)[0] ?? ''}`;
+
 let cache: Publication[] | undefined;
 
 export function getPublications(): Publication[] {
   if (cache) return cache;
   const src = fs.readFileSync(BIB_PATH, 'utf-8');
-  cache = parseEntries(src)
-    .filter((e) => !/^(true|yes|1)$/i.test(e.fields.exclude ?? ''))
+  const entries = parseEntries(src).filter((e) => !/^(true|yes|1)$/i.test(e.fields.exclude ?? ''));
+
+  // One spelling per person across all papers: their most frequent initials
+  // (ties go to the more complete form).
+  const counts = new Map<string, Map<string, number>>();
+  for (const e of entries)
+    for (const a of parseAuthors(e.fields.author)) {
+      const k = personKey(a.last, a.first);
+      const ini = initials(a.first);
+      const c = counts.get(k) ?? new Map<string, number>();
+      c.set(ini, (c.get(ini) ?? 0) + 1);
+      counts.set(k, c);
+    }
+  const best = new Map<string, string>();
+  for (const [k, c] of counts)
+    best.set(k, [...c].sort((x, y) => y[1] - x[1] || y[0].length - x[0].length)[0][0]);
+  const withName = (a: Omit<Author, 'name'>): Author => {
+    const ini = best.get(personKey(a.last, a.first)) ?? '';
+    return { ...a, name: ini ? `${ini} ${a.last}` : a.last };
+  };
+
+  cache = entries
     .map(({ type, key, fields: f }) => ({
       key,
       type,
       title: clean(f.title),
-      authors: parseAuthors(f.author),
+      authors: parseAuthors(f.author).map(withName),
       venue: clean(f.journal || f.booktitle || f.publisher || ''),
       year: Number(f.year) || 0,
       volume: f.volume,
@@ -127,30 +181,34 @@ export function getPublications(): Publication[] {
   return cache;
 }
 
-const norm = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim();
-
-// Returns a predicate telling whether an author is a team member,
-// matching on surname + first initial against names and aliases.
-export function teamMatcher(names: string[]): (a: Author) => boolean {
-  const keys = new Set(
-    names.map((n) => {
-      const parts = n.trim().split(/\s+/);
-      return `${norm(parts.slice(1).join(' '))}|${norm(parts[0])[0]}`;
-    }),
-  );
-  return (a) => keys.has(`${norm(a.last)}|${norm(a.first)[0] ?? ''}`);
+export interface Member {
+  names: string[];
+  // Years in the team (inclusive). Missing = open-ended.
+  from?: number;
+  to?: number;
 }
 
-export function formatAuthor(a: Author): string {
-  const initials = a.first
-    .split(/[\s-]+/)
-    .filter(Boolean)
-    .map((p) => `${p[0]}.`)
-    .join(' ');
-  return initials ? `${initials} ${a.last}` : a.last;
+// Tolerance (years) around the membership period, to cover papers submitted
+// shortly before joining or published shortly after leaving.
+const TOLERANCE = 1;
+
+// Returns a predicate telling whether an author was in the team when the paper
+// appeared, matching on surname + first initial against names and aliases.
+export function teamMatcher(members: Member[]): (a: Author, year: number) => boolean {
+  const periods = new Map<string, { from: number; to: number }[]>();
+  for (const m of members)
+    for (const n of m.names) {
+      const parts = n.trim().split(/\s+/);
+      const k = personKey(parts.slice(1).join(' '), parts[0]);
+      const list = periods.get(k) ?? [];
+      list.push({ from: (m.from ?? -Infinity) - TOLERANCE, to: (m.to ?? Infinity) + TOLERANCE });
+      periods.set(k, list);
+    }
+  return (a, year) => (periods.get(personKey(a.last, a.first)) ?? []).some((p) => year >= p.from && year <= p.to);
+}
+
+// "Journal, 72(4), 427–439 (2025)"
+export function formatVenue(p: Publication): string {
+  const vol = p.volume ? `${p.volume}${p.number ? `(${p.number})` : ''}` : '';
+  return [vol, p.pages].filter(Boolean).join(', ');
 }

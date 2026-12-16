@@ -3,6 +3,7 @@
 #   name     full name as it should appear
 #   phd      year of the PhD defence
 #   aliases  optional, name variants used in author lists (for bolding in Publications)
+#   from/to  optional, years in the team (bold in Publications); default phd - 4 to phd
 #   topic    optional, short research topic; otherwise the thesis title from theses.yaml is shown
 #
 # example-person: { name: "Example Person", phd: 2027, topic: "Short topic" }
